@@ -1,0 +1,17 @@
+{
+  "stemRooms": true,
+  "stemChannel": true,
+  "stemPlayerRooms": true,
+  "stemPublicControl": false,
+  "stemAllowLegacy": true,
+  "stemMode": "follow",
+  "stemPolicy": "smooth",
+  "stemTimeoutSeconds": 90,
+  "stemUpdatesPerSecond": 8,
+  "stemAdvanced": false,
+  "stemVocal": 100,
+  "stemAccompaniment": 100,
+  "stemDrums": 100,
+  "stemBass": 100,
+  "stemOther": 100
+}
