@@ -1,22 +1,49 @@
-# mpsync AI Stem
+<h1 align="center"><img src="docs/header.svg" alt="mpsync AI Stem · Paper 一起听房间" width="100%"></h1>
 
-Minecraft Java 26.2 · Paper · Java 25
+**[下载服务端插件](https://github.com/ex55kk/mpsync-AI-Stem/releases/download/v26.2-stem.1/mpsync-26.2-Stem.jar)**　·　[配套客户端](https://github.com/ex55kk/MuoniumPlayer-AI-Stem)　·　[指令大全](指令大全.md)　·　[配置说明](配置说明.md)
 
-基于 [MusicParty / mpsync](https://github.com/zihe114514/mpsync) 的非官方分支。让一起听房间的成员同步人声、鼓声、贝斯和其他乐器的音量。服务器管理房间权限、时间和准备状态。音频下载、HTDemucs 推理与实时混音由各客户端完成。
+同一首歌，主唱想听纯伴奏，刚学会副歌的朋友想留一点原唱。开个「一起听」房间，房主先调好一版，其他人可以跟着听，也可以自己改。
 
-## 安装
+这是 [MusicParty / mpsync](https://github.com/zihe114514/mpsync) 的非官方 Paper 26.2 分支。服务端管房间、播放时间和混音参数。每台客户端各自获取音频、跑 HTDemucs、混合四条音轨。**服务器不用装 Python，也不用显卡。**
 
-1. 从 [Releases](../../releases) 下载插件 JAR。停服，备份 plugins/MusicParty，移出旧版 MusicParty，再将新文件放入 plugins。
-2. 启动 Paper 26.2，确认控制台出现 MusicParty ready。按需编辑 plugins/MusicParty/mpsync.json 并重启。服务端无需 Python 或 GPU。
-3. 玩家使用[配套客户端](https://github.com/ex55kk/MuoniumPlayer-AI-Stem)，执行 `/mp create 试听`，再执行 `/mp stem preset karaoke`。用 `/mp stem status` 检查准备状态。旧端默认可加入并播放原声。
+## 先把两端装对
 
-## 房间管理
+| 谁来装 | 装在哪里 | 怎么确认 |
+| --- | --- | --- |
+| 服主 | Java 25，Paper 26.2。停服备份 `plugins/MusicParty/`，移走旧版 MusicParty，把 [mpsync-26.2-Stem.jar](https://github.com/ex55kk/mpsync-AI-Stem/releases/tag/v26.2-stem.1) 放进 `plugins/` | 开服后看控制台有没有 `MusicParty ready` |
+| 想调音的玩家 | 安装 [Fabric 客户端补丁](https://github.com/ex55kk/MuoniumPlayer-AI-Stem)，在游戏里下载模型和运行组件 | 先独自播放一首歌，切换原声和 KTV，听听区别 |
 
-默认跟随房主。独立模式允许每人单独调整，统一模式由房主或管理员管理。严格策略按配置等待参与成员，超时后放行。公共频道默认限制管理权限。详见[指令](指令大全.md)和[配置](配置说明.md)。
+旧版客户端默认也能进房，但只能听原声。改服务端设置时编辑 [mpsync.json 的分轨字段](配置说明.md)，保存后重启。
+
+## 两个人试一首歌
+
+1. 房主在游戏里输入 `/mp create 试听`，把邀请码发给朋友。
+2. 朋友输入 `/mp join 邀请码`，把最后三个字换成收到的码。
+3. 在播放器里选一首双方都能完整播放的歌。房主输入 `/mp stem preset karaoke`，再用 `/mp stem status` 看每个人的进度。
+4. 想给大家留点原唱就输入 `/mp stem vocal 30`。唱完用 `/mp stem off` 关闭分轨，下次还能沿用刚才的比例。
+
+## 谁来调音
+
+| 房间模式 | 房主输入 | 适合的场合 |
+| --- | --- | --- |
+| 跟随，默认 | `/mp stem mode follow` | 大家先听同一版，想自己调的人可以退出跟随 |
+| 独立 | `/mp stem mode local` | 一个人练唱，另一个人听贝斯 |
+| 统一 | `/mp stem mode locked` | 排练时由房主或获授权的管理员调音。成员仍能调自己的总音量和静音 |
+
+**进度慢怎么办？** 默认 `smooth` 先播，分轨算到当前位置就淡入。要等大家准备好再开唱，可以在切歌前用 `/mp stem policy strict`。默认最多等 90 秒，`/mp stem skip` 只跳过等待，歌还接着放。公共频道默认限制管理权限。
 
 ## 构建与测试
 
-使用 JDK 25，在 26.2paper 目录运行 `./gradlew jar`，产物位于 build/libs。在 core-test 目录运行 `./gradlew test`。Windows 使用 gradlew.bat。测试覆盖权限、重连、合并更新、旧端协商和等待机制。双客户端真实联机试听仍待验证。
+在仓库根目录用 JDK 25 运行以下命令。Windows 用 `gradlew.bat`，Linux 或 macOS 把它换成 `sh gradlew`。
+
+```powershell
+cd 26.2paper
+.\gradlew.bat jar
+cd ../core-test
+.\gradlew.bat test
+```
+
+插件在 `26.2paper/build/libs/`。测试覆盖权限、重连、合并更新、旧端协商和等待机制。双客户端实际联机试听仍待验证。见 [改动清单](CHANGES.md)。
 
 ## 许可与署名
 
